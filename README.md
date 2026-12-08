@@ -47,6 +47,21 @@ persistente del navegador; sin marcarlo, se conserva solo en la sesión actual. 
 almacenamiento del navegador es accesible desde JavaScript; para mayor protección,
 la API debería gestionar la sesión con una cookie `HttpOnly`, `Secure` y `SameSite`.
 
+## GitHub Pages
+
+El workflow `Deploy to GitHub Pages` compila y publica el sitio estático al hacer
+push a `master` o al iniciarlo manualmente desde la pestaña **Actions**. En
+**Settings → Pages → Build and deployment**, selecciona **GitHub Actions** como
+origen de publicación.
+
+Configura `API_BASE_URL` como variable de Actions del repositorio con la URL HTTPS
+pública de la API, por ejemplo `https://api.ejemplo.com/api`. Este valor queda
+incluido en el frontend y es público; no debe contener credenciales. La API debe
+permitir CORS desde `https://rauliker.github.io`.
+
+El workflow configura la ruta base del repositorio y publica un `404.html` como
+fallback para que las rutas Angular funcionen al abrirlas directamente.
+
 ## Validación
 
 - `npm test` ejecuta las pruebas unitarias.

@@ -60,6 +60,9 @@
             },
             "cloudflare": {
               "outputMode": "static"
+            },
+            "github-pages": {
+              "outputMode": "static"
             }
           },
           "defaultConfiguration": "production"
