@@ -33,16 +33,16 @@ jobs:
 
       - name: Validate API URL
         env:
-          API_BASE_URL2: ${{ vars.API_BASE_URL2 }}
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
         run: |
-          if [ -z "$API_BASE_URL2" ]; then
-            echo "Configure the API_BASE_URL2 repository Actions variable."
+          if [ -z "$API_BASE_URL" ]; then
+            echo "Configure the API_BASE_URL repository Actions variable."
             exit 1
           fi
 
       - name: Build static site
         env:
-          API_BASE_URL2: ${{ vars.API_BASE_URL2 }}
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
         run: npm run build -- --configuration=production,github-pages --base-href=/proyecto_servidor_angular/
 
       - name: Prepare Pages entry point

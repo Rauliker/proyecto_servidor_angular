@@ -11,16 +11,16 @@ if (fs.existsSync(envFile)) {
 
 const [command, ...args] = process.argv.slice(2);
 const commandsWithApiUrl = new Set(['build', 'serve']);
-const apiBaseUrl = (process.env.API_BASE_URL2 ?? 'http://localhost:8080/api')
+const apiBaseUrl = (process.env.API_BASE_URL ?? 'http://localhost:8080/api')
   .trim()
   .replace(/\/+$/, '');
 
 if (commandsWithApiUrl.has(command)) {
   if (!apiBaseUrl) {
-    console.error('API_BASE_URL2 no puede estar vacío en el archivo .env.');
+    console.error('API_BASE_URL no puede estar vacío en el archivo .env.');
     process.exit(1);
   }
-  args.unshift(`--define=__API_BASE_URL2__=${JSON.stringify(apiBaseUrl)}`);
+  args.unshift(`--define=__API_BASE_URL__=${JSON.stringify(apiBaseUrl)}`);
 }
 
 const angularCli = path.join(projectRoot, 'node_modules', '@angular', 'cli', 'bin', 'ng.js');
