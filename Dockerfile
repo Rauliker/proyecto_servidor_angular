@@ -7,8 +7,8 @@ RUN npm ci
 
 COPY . .
 
-ARG API_BASE_URL=http://localhost:8080/api
-ENV API_BASE_URL=${API_BASE_URL}
+ARG API_BASE_URL2=http://localhost:8080/api
+ENV API_BASE_URL2=${API_BASE_URL2}
 RUN npm run build
 
 FROM node:22-alpine AS runtime
