@@ -57,6 +57,9 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "cloudflare": {
+              "outputMode": "static"
             }
           },
           "defaultConfiguration": "production"

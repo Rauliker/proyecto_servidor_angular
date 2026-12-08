@@ -24,6 +24,19 @@ docker run --rm -p 4000:4000 proyecto-servidor
 `API_BASE_URL` queda configurada durante la compilación del frontend; cambiarla al
 ejecutar el contenedor no modifica la URL incluida en la aplicación.
 
+## Cloudflare Pages
+
+Este proyecto genera SSR por defecto. Para publicarlo como una página estática,
+configura Cloudflare Pages con estos valores:
+
+- **Build command:** `npm run build -- --configuration=production,cloudflare`
+- **Build output directory:** `dist/proyecto_servidor/browser`
+- **Root directory:** la raíz del repositorio
+
+Define `API_BASE_URL` en las variables de entorno de build de Pages, por ejemplo
+`https://spring-servidor-proyecto.onrender.com/api`, y vuelve a desplegar. El archivo
+`.env` local está excluido de Git y no se sube a Cloudflare.
+
 HTTP sin TLS solo está permitido para `localhost` en desarrollo. En otros entornos,
 configura `API_BASE_URL` con una URL `https://`. La API debe terminar TLS, guardar
 contraseñas con un hash robusto (por ejemplo Argon2id o bcrypt) y limitar CORS a los
